@@ -1,0 +1,219 @@
+/* @import "tailwindcss"; */
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 240 10% 3.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 240 10% 3.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 10% 3.9%;
+    --primary: 240 5.9% 10%;
+    --primary-foreground: 0 0% 98%;
+    --secondary: 240 4.8% 95.9%;
+    --secondary-foreground: 240 5.9% 10%;
+    --muted: 240 4.8% 95.9%;
+    --muted-foreground: 240 3.8% 46.1%;
+    --accent: 240 4.8% 95.9%;
+    --accent-foreground: 240 5.9% 10%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 240 5.9% 90%;
+    --input: 240 5.9% 90%;
+    --ring: 240 5.9% 10%;
+    --radius: 0.5rem;
+    --font-sans: "Inter", "Helvetica Neue", "Arial", "Microsoft YaHei", "sans-serif";
+    --font-serif: "SimSun", "Songti SC", "STZhongsong", "serif";
+    --font-mono: "JetBrains Mono", "Cascadia Code", "monospace";
+
+    /* 中国风颜色系统 */
+    --vermilion: 4 90% 58%;        /* 朱红，传统中国红 */
+    --vermilion-dark: 4 70% 45%;
+    --mineral-green: 160 84% 39%;  /* 石绿，传统矿物色 */
+    --mineral-green-dark: 160 70% 30%;
+    --mineral-blue: 210 79% 46%;   /* 石青 */
+    --mineral-blue-dark: 210 70% 36%;
+    --mineral-yellow: 45 93% 58%;  /* 石黄 */
+    --mineral-yellow-dark: 45 80% 45%;
+    --stone-gray: 240 5% 64%;      /* 青灰 */
+    --stone-gray-dark: 240 10% 40%;
+    --ink: 240 10% 20%;            /* 墨色 */
+    --ink-dark: 240 15% 10%;
+    --ink-light: 240 5% 90%;
+    --gold: 42 95% 55%;            /* 金色，用于点缀 */
+    --gold-dark: 42 80% 45%;
+  }
+
+  .dark {
+    --background: 240 10% 3.9%;
+    --foreground: 0 0% 98%;
+    --card: 240 10% 3.9%;
+    --card-foreground: 0 0% 98%;
+    --popover: 240 10% 3.9%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 0 0% 98%;
+    --primary-foreground: 240 5.9% 10%;
+    --secondary: 240 3.7% 15.9%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 240 3.7% 15.9%;
+    --muted-foreground: 240 5% 64.9%;
+    --accent: 240 3.7% 15.9%;
+    --accent-foreground: 0 0% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 240 3.7% 15.9%;
+    --input: 240 3.7% 15.9%;
+    --ring: 240 4.9% 83.9%;
+  }
+}
+
+@layer base {
+  * {
+    border-color: hsl(var(--border));
+  }
+  body {
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@theme {
+  /* 扩展中国风颜色 */
+  --color-vermilion: hsl(var(--vermilion));
+  --color-vermilion-dark: hsl(var(--vermilion-dark));
+  --color-mineral-green: hsl(var(--mineral-green));
+  --color-mineral-green-dark: hsl(var(--mineral-green-dark));
+  --color-mineral-blue: hsl(var(--mineral-blue));
+  --color-mineral-blue-dark: hsl(var(--mineral-blue-dark));
+  --color-mineral-yellow: hsl(var(--mineral-yellow));
+  --color-mineral-yellow-dark: hsl(var(--mineral-yellow-dark));
+  --color-stone-gray: hsl(var(--stone-gray));
+  --color-stone-gray-dark: hsl(var(--stone-gray-dark));
+  --color-ink: hsl(var(--ink));
+  --color-ink-dark: hsl(var(--ink-dark));
+  --color-ink-light: hsl(var(--ink-light));
+  --color-gold: hsl(var(--gold));
+  --color-gold-dark: hsl(var(--gold-dark));
+}
+
+/* 自定义动画 */
+@layer utilities {
+  .animate-fade-in {
+    animation: fadeIn 0.8s ease-out;
+  }
+
+  .animate-slide-up {
+    animation: slideUp 0.3s ease-out;
+  }
+
+  /* 水墨扩散效果 */
+  .ink-spread-effect {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .ink-spread-effect::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at var(--x, 50%) var(--y, 50%), rgba(0,0,0,0.1) 0%, transparent 70%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+  }
+
+  .ink-spread-effect:hover::before {
+    opacity: 1;
+  }
+
+  /* 渐变文字效果 */
+  .text-gradient {
+    background: linear-gradient(135deg, var(--color-vermilion) 0%, var(--color-mineral-green) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* 纸张卷边效果 */
+  .paper-curled {
+    position: relative;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.1), 0 10px 30px rgba(0,0,0,0.05);
+  }
+
+  .paper-curled::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 30px;
+    height: 30px;
+    background: linear-gradient(225deg, #fff 45%, #eee 50%, #ddd 55%, #fff 90%);
+    border-radius: 0 0 0 10px;
+    box-shadow: -1px 1px 3px rgba(0,0,0,0.1);
+  }
+
+  /* 加载骨架动画 */
+  .shimmer {
+    background: linear-gradient(90deg,
+      rgba(0,0,0,0.05) 25%,
+      rgba(0,0,0,0.1) 50%,
+      rgba(0,0,0,0.05) 75%);
+    background-size: 200% 100%;
+    animation: shimmer 2s infinite;
+  }
+
+  /* 毛笔字效果 */
+  .brush-stroke {
+    position: relative;
+    font-weight: bold;
+  }
+
+  .brush-stroke::after {
+    content: attr(data-text);
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    color: rgba(0,0,0,0.2);
+    z-index: -1;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes shimmer {
+    0% { background-position: -200px 0; }
+    100% { background-position: 200px 0; }
+  }
+
+  /* 可访问性改进 */
+  .focus-visible-ring:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(230, 57, 70, 0.3);
+  }
+
+  /* 高对比度模式支持 */
+  @media (prefers-contrast: high) {
+    .high-contrast {
+      border-width: 2px;
+    }
+  }
+
+  /* 减少动效模式 */
+  @media (prefers-reduced-motion: reduce) {
+    .reduce-motion {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}

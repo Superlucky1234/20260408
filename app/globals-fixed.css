@@ -1,0 +1,33 @@
+/* 使用新的Tailwind CSS v4语法 */
+@import 'tailwindcss' layer(base);
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 240 10% 3.9%;
+    --border: 240 5.9% 90%;
+    --font-sans: "Inter", "Helvetica Neue", "Arial", "Microsoft YaHei", "sans-serif";
+    --font-serif: "SimSun", "Songti SC", "STZhongsong", "serif";
+  }
+
+  * {
+    border-color: hsl(var(--border));
+  }
+
+  body {
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
+    font-family: var(--font-sans);
+  }
+}
+
+@layer utilities {
+  .animate-fade-in {
+    animation: fadeIn 0.8s ease-out;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}
