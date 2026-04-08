@@ -1,3 +1,4 @@
+import { useMemo } from 'react';
 import Navigation from "@/components/navigation";
 import MapLandmark from "@/components/map-landmark";
 import ProgressDisplay from "@/components/progress-display";
@@ -10,25 +11,26 @@ import {
   Tooltip,
   InkSpreadAnimation
 } from "@/components/ui-optimizations";
+import { LandmarkData, ProgressData } from "@/lib/types";
 
 export default function Home() {
-  const landmarks = [
+  const landmarks = useMemo<LandmarkData[]>(() => [
     { id: 1, title: "山水画", description: "与黄公望对话，学习山水画哲学", x: "25%", y: "30%", color: "bg-vermilion", link: "/dialogue" },
     { id: 2, title: "水墨创作", description: "参数化水墨画创作体验", x: "60%", y: "50%", color: "bg-mineral-green", link: "/creation" },
     { id: 3, title: "文人画", description: "了解文人画的精神内涵", x: "40%", y: "70%", color: "bg-mineral-blue", link: "/dialogue?topic=literati" },
     { id: 4, title: "书法", description: "传统书法艺术入门", x: "75%", y: "30%", color: "bg-mineral-yellow", link: "/dialogue?topic=calligraphy" },
     { id: 5, title: "个人中心", description: "查看学习进度与作品集", x: "10%", y: "50%", color: "bg-stone-gray", link: "/profile" },
-  ];
+  ], []);
 
-  const progress = {
+  const progress = useMemo<ProgressData>(() => ({
     completedLessons: 3,
     totalLessons: 8,
     createdWorks: 5,
     learningTime: "12小时",
-  };
+  }), []);
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-ink-light via-white to-mineral-green/5">
+    <div className="min-h-screen bg-gradient-to-br from-ink-light/90 via-mineral-green/10 to-mineral-blue/5">
       <Navigation />
 
       <main className="container mx-auto px-4 py-8">
@@ -63,7 +65,7 @@ export default function Home() {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           {/* 左侧进度面板 */}
           <div className="lg:col-span-1">
-            <div className="bg-white/80 backdrop-blur-sm rounded-2xl border border-ink/10 p-6 shadow-lg">
+            <div className="bg-ink-light/30 backdrop-blur-sm rounded-2xl border border-mineral-green/20 p-6 shadow-lg">
               <h2 className="text-2xl font-serif font-semibold text-ink-dark mb-6">学习进度</h2>
               <ProgressDisplay progress={progress} />
 
@@ -91,7 +93,7 @@ export default function Home() {
 
           {/* 中间地图区域 */}
           <div className="lg:col-span-2">
-            <div className="relative bg-[url('/textures/paper-texture.svg')] bg-cover rounded-2xl border-2 border-ink/20 p-8 min-h-[500px] shadow-xl">
+            <div className="relative bg-[url('/textures/paper-texture.svg')] bg-cover rounded-2xl border-2 border-mineral-green/30 p-8 min-h-[500px] shadow-xl">
               {/* 地图轮廓 */}
               <div className="absolute inset-4 border border-ink/30 rounded-lg"></div>
 
@@ -102,13 +104,13 @@ export default function Home() {
 
               {/* 地图标题 */}
               <div className="absolute top-4 left-1/2 transform -translate-x-1/2">
-                <div className="bg-white/90 backdrop-blur-sm px-6 py-2 rounded-full border border-ink/20">
+                <div className="bg-ink-light/40 backdrop-blur-sm px-6 py-2 rounded-full border border-mineral-green/30">
                   <h3 className="text-xl font-serif font-bold text-ink-dark">中国传统艺术时空地图</h3>
                 </div>
               </div>
 
               {/* 地图图例 */}
-              <div className="absolute bottom-4 right-4 bg-white/90 backdrop-blur-sm p-4 rounded-lg border border-ink/20">
+              <div className="absolute bottom-4 right-4 bg-ink-light/40 backdrop-blur-sm p-4 rounded-lg border border-mineral-green/30">
                 <h4 className="font-semibold text-ink-dark mb-2">图例</h4>
                 <div className="space-y-1">
                   <div className="flex items-center gap-2">
@@ -129,17 +131,17 @@ export default function Home() {
 
             {/* 快速指引 */}
             <div className="mt-8 grid grid-cols-1 md:grid-cols-3 gap-4">
-              <div className="bg-white/80 p-5 rounded-xl border border-ink/10 text-center">
+              <div className="bg-ink-light/30 p-5 rounded-xl border border-mineral-green/20 text-center">
                 <div className="text-3xl mb-3">🗺️</div>
                 <h4 className="font-semibold text-ink-dark mb-2">探索地图</h4>
                 <p className="text-sm text-ink/60">点击地标开始学习旅程</p>
               </div>
-              <div className="bg-white/80 p-5 rounded-xl border border-ink/10 text-center">
+              <div className="bg-ink-light/30 p-5 rounded-xl border border-mineral-green/20 text-center">
                 <div className="text-3xl mb-3">💬</div>
                 <h4 className="font-semibold text-ink-dark mb-2">对话学习</h4>
                 <p className="text-sm text-ink/60">与历史艺术家深度对话</p>
               </div>
-              <div className="bg-white/80 p-5 rounded-xl border border-ink/10 text-center">
+              <div className="bg-ink-light/30 p-5 rounded-xl border border-mineral-green/20 text-center">
                 <div className="text-3xl mb-3">🎨</div>
                 <h4 className="font-semibold text-ink-dark mb-2">创作表达</h4>
                 <p className="text-sm text-ink/60">用现代工具创作传统艺术</p>

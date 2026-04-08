@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals-fixed.css";
+import { ResearchProvider } from "@/lib/research-context";
 
 const inter = Inter({
   variable: "--font-sans",
@@ -27,7 +28,9 @@ export default function RootLayout({
       <body className="min-h-screen bg-gradient-to-br from-ink-light to-stone-gray/10 font-sans text-ink-dark">
         <div className="relative flex min-h-screen flex-col">
           <div className="absolute inset-0 bg-[url('/textures/paper-texture.jpg')] opacity-[0.08] pointer-events-none" />
-          <div className="relative z-10 flex-1">{children}</div>
+          <ResearchProvider>
+            <div className="relative z-10 flex-1">{children}</div>
+          </ResearchProvider>
           <footer className="relative z-10 border-t border-ink/10 py-4 text-center text-sm text-ink/60">
             <p>© 2026 时空对话者 - 上海交大设计学院IIDE专硕毕业设计</p>
             <p className="mt-1">探索传统艺术，连接古今智慧</p>

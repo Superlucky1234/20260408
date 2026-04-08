@@ -3,7 +3,9 @@
 import { useState, useEffect } from 'react';
 import Navigation from "@/components/navigation";
 import ArtworkCard from "@/components/artwork-card";
+import AchievementsDisplay from "@/components/achievements-display";
 import { useLocalStorage } from "@/lib/local-storage";
+import { mapCompositionTypeToId } from "@/lib/utils";
 
 export default function ProfileClientPage() {
   const storage = useLocalStorage();
@@ -270,9 +272,9 @@ ${progress.completedLessons < 3 ? '建议完成基础课程，掌握山水画基
                     <div key={artwork.id} className="bg-ink/5 rounded-xl p-4">
                       <div className="h-40 bg-gradient-to-br from-ink/10 to-mineral-green/10 rounded-lg flex items-center justify-center mb-4">
                         <div className="text-4xl opacity-50">
-                          {artwork.composition === 'mountain' ? '⛰️' :
-                           artwork.composition === 'water' ? '💧' :
-                           artwork.composition === 'tree' ? '🌲' : '☁️'}
+                          {mapCompositionTypeToId(artwork.composition) === 'mountain' ? '⛰️' :
+                           mapCompositionTypeToId(artwork.composition) === 'water' ? '💧' :
+                           mapCompositionTypeToId(artwork.composition) === 'tree' ? '🌲' : '☁️'}
                         </div>
                       </div>
                       <h3 className="font-semibold text-ink-dark truncate">{artwork.title}</h3>
@@ -302,52 +304,11 @@ ${progress.completedLessons < 3 ? '建议完成基础课程，掌握山水画基
             </div>
           </div>
 
-          {/* 右侧：徽章墙 */}
+          {/* 右侧：成就系统 */}
           <div className="lg:col-span-1">
             <div className="bg-white/80 backdrop-blur-sm rounded-2xl border border-ink/10 p-6 sticky top-24">
-              <h2 className="text-2xl font-serif font-bold text-ink-dark mb-6">徽章墙</h2>
-              <div className="grid grid-cols-3 gap-4">
-                {badges.map((badge) => (
-                  <div
-                    key={badge.id}
-                    className={`aspect-square rounded-xl flex flex-col items-center justify-center p-4 ${badge.earned
-                        ? 'bg-gradient-to-br from-vermilion/10 to-mineral-green/10 border border-vermilion/20'
-                        : 'bg-ink/5 border border-ink/10 opacity-40'
-                      }`}
-                  >
-                    <div className="text-3xl mb-2">{badge.icon}</div>
-                    <div className={`text-xs text-center ${badge.earned ? 'font-medium' : 'text-ink/40'}`}>
-                      {badge.name}
-                    </div>
-                    {!badge.earned && (
-                      <div className="text-[10px] text-ink/30 mt-1">未获得</div>
-                    )}
-                  </div>
-                ))}
-              </div>
-
-              {/* 成就总结 */}
-              <div className="mt-8 p-4 bg-ink/5 rounded-xl">
-                <h4 className="font-semibold text-ink-dark mb-3">成就总结</h4>
-                <div className="space-y-2">
-                  <div className="flex justify-between text-sm">
-                    <span className="text-ink/60">已获得徽章</span>
-                    <span className="font-medium">{badges.filter(b => b.earned).length}/{badges.length}</span>
-                  </div>
-                  <div className="flex justify-between text-sm">
-                    <span className="text-ink/60">下一徽章进度</span>
-                    <span className="font-medium">
-                      {progress.createdWorks < 3 ? `还需创作${3 - progress.createdWorks}幅作品` : '已完成'}
-                    </span>
-                  </div>
-                  <div className="flex justify-between text-sm">
-                    <span className="text-ink/60">距离大师认证</span>
-                    <span className="font-medium">
-                      {progress.completedLessons < 5 ? `还需完成${5 - progress.completedLessons}门课程` : '已获得'}
-                    </span>
-                  </div>
-                </div>
-              </div>
+              <h2 className="text-2xl font-serif font-bold text-ink-dark mb-6">成就系统</h2>
+              <AchievementsDisplay maxDisplay={6} />
 
               {/* 学习建议 */}
               <div className="mt-8 p-4 bg-mineral-green/5 rounded-xl">
@@ -365,6 +326,7 @@ ${progress.completedLessons < 3 ? '建议完成基础课程，掌握山水画基
                   </div>
                 </div>
               </div>
+
 
               {/* 数据管理 */}
               <div className="mt-8">
